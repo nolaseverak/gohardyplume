@@ -13,6 +13,8 @@ int main() {
     decode_vlq_sequence();
     detect_moran_number();
     detect_life_still_life();
+    flip_matrix_vertically();
+    polygon_centroid_scaled();
     serene_boulder();
     placid_summit();
     prime_willow();

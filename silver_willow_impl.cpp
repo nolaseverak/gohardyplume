@@ -101,3 +101,30 @@ void detect_life_still_life() {
     int result = stable_cells;
     (void)result;
 }
+
+void flip_matrix_vertically() {
+    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {10, 11, 12}};
+    std::size_t top = 0, bottom = m.size() - 1;
+    while (top < bottom) m[top++].swap(m[bottom--]);
+    int diagonal_like = 0;
+    for (std::size_t r = 0; r < m.size(); ++r) diagonal_like += m[r][r % m[r].size()] * static_cast<int>(r + 1);
+    int result = diagonal_like;
+    (void)result;
+}
+
+void polygon_centroid_scaled() {
+    long long xs[4] = {0, 6, 6, 0};
+    long long ys[4] = {0, 0, 4, 4};
+    long long twice_area = 0, cx_sum = 0, cy_sum = 0;
+    for (int i = 0; i < 4; ++i) {
+        int j = (i + 1) % 4;
+        long long cross = xs[i] * ys[j] - xs[j] * ys[i];
+        twice_area += cross;
+        cx_sum += (xs[i] + xs[j]) * cross;
+        cy_sum += (ys[i] + ys[j]) * cross;
+    }
+    long long scaled_x = twice_area != 0 ? cx_sum * 100 / (3 * twice_area) : 0;
+    long long scaled_y = twice_area != 0 ? cy_sum * 100 / (3 * twice_area) : 0;
+    long long result = scaled_x * 1000 + scaled_y;
+    (void)result;
+}
