@@ -11,6 +11,8 @@ int main() {
     test_circles_intersect();
     comb_sort_shrink_gap();
     decode_vlq_sequence();
+    detect_moran_number();
+    detect_life_still_life();
     serene_boulder();
     placid_summit();
     prime_willow();
