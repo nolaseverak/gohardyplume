@@ -7,7 +7,6 @@ extern "C" void prime_willow();
 extern "C" void radiant_prism();
 
 int main() {
-    cells_in_range_spreadsheet();
     test_circles_intersect();
     comb_sort_shrink_gap();
     decode_vlq_sequence();

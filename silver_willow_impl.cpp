@@ -1,20 +1,5 @@
 #include "silver_willow.h"
 
-void cells_in_range_spreadsheet() {
-    std::string range = "K1:L2";
-    std::vector<std::string> cells;
-    if (range.size() == 5) {
-        for (char col = range[0]; col <= range[3]; ++col)
-            for (char row = range[1]; row <= range[4]; ++row) {
-                std::string cell;
-                cell.push_back(col);
-                cell.push_back(row);
-                cells.push_back(cell);
-            }
-    }
-    (void)cells.size();
-}
-
 void test_circles_intersect() {
     long long circles[3][3] = {{0, 0, 3}, {4, 0, 2}, {20, 20, 1}};
     int intersecting_pairs = 0;
