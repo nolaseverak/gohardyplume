@@ -128,3 +128,35 @@ void polygon_centroid_scaled() {
     long long result = scaled_x * 1000 + scaled_y;
     (void)result;
 }
+
+void count_linear_congruence_solutions() {
+    int a = 6, b = 9, m = 15;
+    int g = 0;
+    {
+        int x = a, y = m;
+        while (y != 0) { int t = x % y; x = y; y = t; }
+        g = x;
+    }
+    int solutions = 0;
+    if (b % g == 0) {
+        for (int x = 0; x < m; ++x) solutions += (a * x % m == b % m);
+    }
+    bool matches = (solutions == g || (g != 0 && b % g != 0 && solutions == 0));
+    (void)solutions;
+    (void)matches;
+}
+
+void compute_crc32c_castagnoli() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFFFFFu;
+    for (std::size_t i = 0; i < data.size(); ++i) {
+        crc ^= static_cast<unsigned char>(data[i]);
+        for (int bit = 0; bit < 8; ++bit) {
+            bool low = (crc & 1u) != 0u;
+            crc >>= 1;
+            if (low) crc ^= 0x82F63B78u;
+        }
+    }
+    unsigned int result = ~crc;
+    (void)result;
+}

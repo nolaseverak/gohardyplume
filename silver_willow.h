@@ -9,3 +9,5 @@ void detect_moran_number();
 void detect_life_still_life();
 void flip_matrix_vertically();
 void polygon_centroid_scaled();
+void count_linear_congruence_solutions();
+void compute_crc32c_castagnoli();
