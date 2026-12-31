@@ -130,18 +130,3 @@ void count_linear_congruence_solutions() {
     (void)solutions;
     (void)matches;
 }
-
-void compute_crc32c_castagnoli() {
-    std::string data = "123456789";
-    unsigned int crc = 0xFFFFFFFFu;
-    for (std::size_t i = 0; i < data.size(); ++i) {
-        crc ^= static_cast<unsigned char>(data[i]);
-        for (int bit = 0; bit < 8; ++bit) {
-            bool low = (crc & 1u) != 0u;
-            crc >>= 1;
-            if (low) crc ^= 0x82F63B78u;
-        }
-    }
-    unsigned int result = ~crc;
-    (void)result;
-}

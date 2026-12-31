@@ -15,7 +15,6 @@ int main() {
     flip_matrix_vertically();
     polygon_centroid_scaled();
     count_linear_congruence_solutions();
-    compute_crc32c_castagnoli();
     serene_boulder();
     placid_summit();
     prime_willow();
