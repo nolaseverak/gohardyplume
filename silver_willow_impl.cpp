@@ -113,20 +113,3 @@ void polygon_centroid_scaled() {
     long long result = scaled_x * 1000 + scaled_y;
     (void)result;
 }
-
-void count_linear_congruence_solutions() {
-    int a = 6, b = 9, m = 15;
-    int g = 0;
-    {
-        int x = a, y = m;
-        while (y != 0) { int t = x % y; x = y; y = t; }
-        g = x;
-    }
-    int solutions = 0;
-    if (b % g == 0) {
-        for (int x = 0; x < m; ++x) solutions += (a * x % m == b % m);
-    }
-    bool matches = (solutions == g || (g != 0 && b % g != 0 && solutions == 0));
-    (void)solutions;
-    (void)matches;
-}
