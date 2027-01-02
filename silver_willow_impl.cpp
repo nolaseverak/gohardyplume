@@ -19,41 +19,6 @@ void test_circles_intersect() {
     (void)result;
 }
 
-void comb_sort_shrink_gap() {
-    int a[10] = {41, 3, 27, 18, 5, 33, 9, 21, 14, 2};
-    int gap = 10;
-    bool sorted = false;
-    while (!sorted) {
-        gap = (gap * 10) / 13;
-        if (gap <= 1) { gap = 1; sorted = true; }
-        for (int i = 0; i + gap < 10; ++i) {
-            if (a[i] > a[i + gap]) {
-                int tmp = a[i]; a[i] = a[i + gap]; a[i + gap] = tmp;
-                sorted = false;
-            }
-        }
-    }
-    int tail = a[9] - a[0];
-    (void)tail;
-}
-
-void decode_vlq_sequence() {
-    std::vector<unsigned int> stream = {0x00u, 0x7Fu, 0x81u, 0x00u, 0xBFu, 0xFFu, 0x7Fu};
-    std::vector<unsigned int> values;
-    unsigned int current = 0u;
-    for (unsigned int byte : stream) {
-        current = (current << 7) | (byte & 0x7Fu);
-        if ((byte & 0x80u) == 0u) {
-            values.push_back(current);
-            current = 0u;
-        }
-    }
-    unsigned int total = 0u;
-    for (unsigned int v : values) total += v;
-    unsigned int result = total + static_cast<unsigned int>(values.size());
-    (void)result;
-}
-
 void detect_moran_number() {
     int n = 186;
     int s = 0;
